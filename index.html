@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5ecd7" id="metaThemeColor" />
+  <title>المصحف الشريف — قراءة وتلاوة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-start">
+        <button
+          type="button"
+          class="icon-btn menu-btn"
+          id="openDrawerBtn"
+          aria-label="فتح فهرس السور"
+          aria-controls="surahSidebar"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h11" />
+          </svg>
+          <span class="btn-label">السور</span>
+        </button>
+
+        <div class="brand" id="brandHome" role="button" tabindex="0" title="العودة لأعلى السورة">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="7" y="7" width="22" height="22" rx="1.5" />
+              <rect x="7" y="7" width="22" height="22" rx="1.5" transform="rotate(45 18 18)" />
+              <circle cx="18" cy="18" r="4" />
+            </g>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">المصحف الشريف</span>
+            <span class="brand-sub" id="headerMeta">الجزء ١ · ص ١</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-end">
+        <button
+          type="button"
+          class="pill-btn bookmark-jump hidden"
+          id="bookmarkJumpBtn"
+          title="الانتقال إلى العلامة المرجعية"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v19l-6-3.8L6 22V3Z" />
+          </svg>
+          <span id="bookmarkJumpLabel">العلامة</span>
+        </button>
+
+        <div class="segmented-control" role="group" aria-label="طريقة العرض">
+          <button type="button" class="seg-btn active" data-view="mushaf" id="viewMushafBtn" title="عرض مصحف متصل">
+            مصحف
+          </button>
+          <button type="button" class="seg-btn" data-view="ayah" id="viewAyahBtn" title="عرض آية بآية">
+            آيات
+          </button>
+        </div>
+
+        <div class="font-controls" role="group" aria-label="حجم الخط">
+          <button type="button" class="icon-btn sm" id="fontDecBtn" title="تصغير الخط" aria-label="تصغير الخط">
+            <span>أ−</span>
+          </button>
+          <button type="button" class="icon-btn sm" id="fontIncBtn" title="تكبير الخط" aria-label="تكبير الخط">
+            <span>أ+</span>
+          </button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Backdrop for mobile drawer -->
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <!-- Surah Index Sidebar / Drawer -->
+      <aside class="sidebar" id="surahSidebar" aria-label="فهرس سور القرآن الكريم">
+        <div class="sidebar-header">
+          <div>
+            <h2 class="sidebar-title">فهرس السور</h2>
+            <p class="sidebar-sub" id="surahCountLabel">١١٤ سورة</p>
+          </div>
+          <button type="button" class="icon-btn close-drawer-btn" id="closeDrawerBtn" aria-label="إغلاق الفهرس">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="surahSearchInput"
+            placeholder="ابحث باسم السورة أو رقمها…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="تصفية السور">
+          <button type="button" class="filter-pill active" data-filter="all">الكل</button>
+          <button type="button" class="filter-pill" data-filter="Meccan">مكية</button>
+          <button type="button" class="filter-pill" data-filter="Medinan">مدنية</button>
+        </div>
+
+        <div class="surah-list" id="surahList" role="list">
+          <div class="sidebar-loading">جاري تحميل فهرس السور…</div>
+        </div>
+      </aside>
+
+      <!-- Main Reading Surface -->
+      <main class="reader-main" id="readerMain">
+        <div class="mushaf-frame" id="mushafFrame">
+          <!-- Decorative Corner Ornaments -->
+          <svg class="corner-ornament tl" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M4 44V16C4 9.4 9.4 4 16 4h28M10 44V18c0-4.4 3.6-8 8-8h26M4 16h12V4" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="10" cy="10" r="2" fill="currentColor" />
+          </svg>
+          <svg class="corner-ornament tr" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M4 44V16C4 9.4 9.4 4 16 4h28M10 44V18c0-4.4 3.6-8 8-8h26M4 16h12V4" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="10" cy="10" r="2" fill="currentColor" />
+          </svg>
+          <svg class="corner-ornament bl" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M4 44V16C4 9.4 9.4 4 16 4h28M10 44V18c0-4.4 3.6-8 8-8h26M4 16h12V4" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="10" cy="10" r="2" fill="currentColor" />
+          </svg>
+          <svg class="corner-ornament br" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M4 44V16C4 9.4 9.4 4 16 4h28M10 44V18c0-4.4 3.6-8 8-8h26M4 16h12V4" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="10" cy="10" r="2" fill="currentColor" />
+          </svg>
+
+          <!-- Ornamental Surah Banner -->
+          <section class="surah-banner" aria-live="polite">
+            <div class="surah-cartouche">
+              <svg class="cartouche-orn left" viewBox="0 0 56 44" aria-hidden="true">
+                <path d="M56 22H28L18 10 4 22l14 12 10-12" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="18" cy="22" r="3" fill="currentColor" opacity="0.65" />
+                <path d="M56 6H24M56 38H24" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.6" />
+              </svg>
+              <div class="cartouche-center">
+                <h1 class="surah-heading" id="surahTitle">سُورَةُ ٱلْفَاتِحَةِ</h1>
+              </div>
+              <svg class="cartouche-orn right" viewBox="0 0 56 44" aria-hidden="true">
+                <path d="M56 22H28L18 10 4 22l14 12 10-12" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="18" cy="22" r="3" fill="currentColor" opacity="0.65" />
+                <path d="M56 6H24M56 38H24" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.6" />
+              </svg>
+            </div>
+
+            <div class="surah-meta-row" id="surahMetaRow">
+              <span class="meta-chip" id="surahTypeChip">مكية</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-chip" id="surahAyahCountChip">٧ آيات</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-chip" id="surahJuzChip">الجزء ١</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-chip" id="surahPageChip">ص ١</span>
+            </div>
+
+            <div class="surah-actions">
+              <button type="button" class="play-surah-btn" id="playSurahBtn">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+                </svg>
+                <span id="playSurahLabel">استماع للسورة</span>
+              </button>
+
+              <button type="button" class="secondary-action-btn" id="surahReciterQuickBtn" title="تغيير القارئ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+                </svg>
+                <span id="quickReciterLabel">مشاري العفاسي</span>
+              </button>
+
+              <button type="button" class="secondary-action-btn mobile-view-btn" id="mobileViewToggleBtn" title="تبديل طريقة العرض">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+                <span id="mobileViewLabel">عرض آيات</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Bismillah Header -->
+          <div class="bismillah-block hidden" id="bismillahBlock" aria-label="بسم الله الرحمن الرحيم">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+          </div>
+
+          <!-- Content Container -->
+          <div class="quran-content view-mushaf" id="quranContent" aria-live="polite">
+            <div class="skeleton-wrap">
+              <div class="skeleton-line w90"></div>
+              <div class="skeleton-line w100"></div>
+              <div class="skeleton-line w85"></div>
+              <div class="skeleton-line w95"></div>
+              <div class="skeleton-line w70"></div>
+            </div>
+          </div>
+
+          <!-- Surah Navigation Footer -->
+          <nav class="surah-nav" aria-label="التنقل بين السور">
+            <button type="button" class="nav-surah-btn" id="prevSurahBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+              <div>
+                <span class="nav-caption">السورة السابقة</span>
+                <span class="nav-name" id="prevSurahName">—</span>
+              </div>
+            </button>
+
+            <button type="button" class="nav-surah-btn next" id="nextSurahBtn">
+              <div>
+                <span class="nav-caption">السورة التالية</span>
+                <span class="nav-name" id="nextSurahName">—</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="site-footer">
+          <span>النص العثماني والتلاوة عبر شبكة alquran.cloud الإسلامية</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Floating Ayah Popover (Mushaf View) -->
+    <div class="ayah-popover hidden" id="ayahPopover" role="menu" aria-label="خيارات الآية">
+      <div class="popover-title" id="popoverTitle">الآية ١</div>
+      <div class="popover-actions">
+        <button type="button" class="pop-btn" id="popPlayBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" /></svg>
+          <span>تلاوة</span>
+        </button>
+        <button type="button" class="pop-btn" id="popBookmarkBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v19l-6-3.8L6 22V3Z" /></svg>
+          <span id="popBookmarkText">علامة</span>
+        </button>
+        <button type="button" class="pop-btn" id="popCopyBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+          <span>نسخ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Audio Player -->
+    <section class="audio-player" id="audioPlayer" aria-label="مشغل التلاوة الصوتية">
+      <div class="progress-wrap">
+        <span class="time-label" id="currentTimeLabel">٠:٠٠</span>
+        <input
+          type="range"
+          class="seek-slider"
+          id="seekSlider"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="شريط تقدم التلاوة"
+        />
+        <span class="time-label" id="durationLabel">٠:٠٠</span>
+      </div>
+
+      <div class="player-row">
+        <div class="player-info">
+          <div class="now-playing-badge" id="nowPlayingDot" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="now-playing-text">
+            <div class="np-title" id="npTitle">اختر سورة أو آية للاستماع</div>
+            <div class="np-sub" id="npSub">مشاري العفاسي</div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="prevAyahBtn" title="الآية السابقة" aria-label="الآية السابقة">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 6h2v12h-2zM14.5 12 6 6v12l8.5-6Z" />
+            </svg>
+          </button>
+
+          <button type="button" class="ctrl-btn play-main" id="playPauseBtn" title="تشغيل / إيقاف" aria-label="تشغيل التلاوة">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7L8 5Z" />
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            </svg>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="nextAyahBtn" title="الآية التالية" aria-label="الآية التالية">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zM9.5 12 18 6v12l-8.5-6Z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="player-extras">
+          <label class="reciter-select-wrap" aria-label="اختيار القارئ">
+            <select id="reciterSelect"></select>
+          </label>
+
+          <button type="button" class="extra-btn" id="repeatBtn" title="وضع التكرار: إيقاف" aria-label="وضع التكرار">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m17 2 4 4-4 4" />
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+              <path d="m7 22-4-4 4-4" />
+              <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+            </svg>
+            <span class="repeat-badge" id="repeatBadge"></span>
+          </button>
+
+          <button type="button" class="extra-btn speed-btn" id="speedBtn" title="سرعة التلاوة" aria-label="سرعة التلاوة">
+            1×
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="quranAudio" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
